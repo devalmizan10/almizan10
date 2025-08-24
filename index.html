@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abdullah Al Mizan — Web Designer & Developer</title>
+  <meta name="description" content="Portfolio website of Abdullah Al Mizan— Web Designer & Developer. Projects, experience, resume/CV download, and contact." />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+
+  <!-- ======= SEO / Social ======= -->
+  <meta property="og:title" content="Abdullah Al Mizan— Web Designer & Developer" />
+  <meta property="og:description" content="Projects, experience, resume/CV download, and contact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://almizan.github.io/" />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- ======= Schema.org (replace placeholders) ======= -->
+  <script type="application/ld+json">
+  {v
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdullah Al Mizan",
+    "image": "https://almizan.github.io/assets/profile.jpg",
+    "jobTitle": "Web Designer & Developer",
+    "url": "https://yourusername.github.io/",
+    "sameAs": [
+      "https://github.com/almizan",
+      "https://www.linkedin.com/in/your-linkedin/",
+      "https://x.com/yourhandle"
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#6D28D9', dark: '#5B21B6', light: '#8B5CF6' },
+            ink: { DEFAULT: '#0f172a' }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.08)',
+            hover: '0 18px 40px rgba(109,40,217,0.25)'
+          },
+          fontFamily: {
+            display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons & Animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <style>
+    :root { color-scheme: light dark; }
+    html { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    .glass { backdrop-filter: blur(14px); background: rgba(255,255,255,0.6); }
+    .dark .glass { background: rgba(2,6,23,0.6); }
+    .container-pro { max-width: 1200px; }
+    /* Premium icon hover */
+    .icon-btn { transition: transform .2s ease, box-shadow .2s ease; }
+    .icon-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: var(--tw-shadow, 0 0 #0000), 0 10px 30px rgba(109,40,217,0.25); }
+    /* Image hover */
+    .img-hover { transition: transform .4s cubic-bezier(.2,.7,.3,1); }
+    .img-hover:hover { transform: scale(1.03); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+  <!-- ========== NAVBAR ========== -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/70 dark:bg-slate-950/70 backdrop-blur">
+    <nav class="mx-auto container-pro px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <!-- ===== REPLACE TEXT/LOGO (optional) ===== -->
+        <!-- Put your logo at assets/logo.svg and uncomment next line -->
+        <!-- <img src="assets/logo.svg" alt="Logo" class="h-8 w-8"> -->
+        <span class="text-lg font-extrabold tracking-tight">Abdullah Al Mizan</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-medium">
+        <a href="#about" class="hover:text-brand">About</a>
+        <a href="#skills" class="hover:text-brand">Skills</a>
+        <a href="#projects" class="hover:text-brand">Projects</a>
+        <a href="#experience" class="hover:text-brand">Experience</a>
+        <a href="#contact" class="hover:text-brand">Contact</a>
+        <!-- ======== ADD/REPLACE CV FILE ======== -->
+        <!-- Upload your CV to assets/cv.pdf and this button will download it. -->
+        <a href="assets/cv.pdf" download class="px-4 py-2 rounded-xl bg-brand text-white hover:bg-brand.dark shadow-soft icon-btn">
+          <i class="fa-regular fa-file-lines mr-2"></i> Download CV
+        </a>
+        <button id="themeToggle" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 icon-btn">
+          <i class="fa-solid fa-moon hidden dark:inline"></i>
+          <i class="fa-solid fa-sun dark:hidden"></i>
+        </button>
+      </div>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 icon-btn" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col gap-3 font-medium py-3">
+        <a href="#about" class="py-2">About</a>
+        <a href="#skills" class="py-2">Skills</a>
+        <a href="#projects" class="py-2">Projects</a>
+        <a href="#experience" class="py-2">Experience</a>
+        <a href="#contact" class="py-2">Contact</a>
+        <a href="assets/cv.pdf" download class="px-4 py-2 rounded-xl bg-brand text-white hover:bg-brand.dark w-max icon-btn">Download CV</a>
+        <button id="themeToggleMobile" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 w-max icon-btn">Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-purple-100 via-white to-transparent dark:from-purple-950/30 dark:via-slate-950 dark:to-slate-950"></div>
+    <div class="mx-auto container-pro px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div data-aos="fade-right" class="order-2 md:order-1">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm mb-4">
+          <span class="h-2 w-2 rounded-full bg-brand inline-block"></span>
+          Open to freelance & full-time
+        </span>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Hi, I’m <span class="text-brand">Abdullah Al Mizan </span>.<br/>Web Designer & Developer.</h1>
+        <p class="text-slate-600 dark:text-slate-300 text-lg mb-8 max-w-xl">I build fast, accessible, and beautiful websites that convert. I specialize in WordPress, e‑commerce, and modern frontend (Tailwind + JS).</p>
+        <div class="flex gap-3">
+          <a href="#projects" class="px-5 py-3 rounded-xl bg-brand text-white hover:bg-brand.dark shadow-soft icon-btn">View Projects</a>
+          <a href="#contact" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-brand icon-btn">Contact Me</a>
+        </div>
+        <div class="mt-8 flex items-center gap-4 text-2xl">
+          <!-- ======== SOCIAL LINKS (replace # with your URLs) ======== -->
+        <a href="https://github.com/almizan" aria-label="GitHub" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-github"></i>
+</a>
+
+<a href="https://www.linkedin.com/in/abdullah-al-mizan-68534a2a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-linkedin"></i>
+</a>
+
+<a href="https://www.instagram.com/almizan10__?igsh=czNiamlmN3d6ZDFn" aria-label="Instagram" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="https://www.facebook.com/share/1CWjTh6FCv/" aria-label="Facebook" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-facebook"></i>
+</a>
+
+<a href="https://wa.me/8801950644292" aria-label="WhatsApp" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+        </div>
+      </div>
+      <div data-aos="fade-left" class="order-1 md:order-2 flex justify-center">
+        <!-- ======== REPLACE PROFILE PHOTO ======== -->
+        <!-- Put your image at assets/profile.jpg (recommended 800x800). -->
+        <img src="assets/profile.jpg" alt="Abdullah Al Mizan" class="rounded-3xl w-64 h-64 md:w-80 md:h-80 object-cover shadow-soft border border-white/50 dark:border-slate-800 img-hover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="mx-auto container-pro px-4 py-20">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">About Me</h2>
+        <!-- ===== Replace with your own summary ===== -->
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Bangladesh‑based web designer with a marketing background. I design and develop conversion‑focused websites using WordPress, WooCommerce, and Tailwind.</p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">I also edit football highlights for my channel and mentor students in English, Math for SSC exams.</p>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="100" class="glass rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-soft">
+        <h3 class="text-xl font-semibold mb-3">Quick Facts</h3>
+        <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+          <li><i class="fa-regular fa-circle-check mr-2"></i> 3+ years freelance experience</li>
+          <li><i class="fa-regular fa-circle-check mr-2"></i> WordPress + WooCommerce specialist</li>
+          <li><i class="fa-regular fa-circle-check mr-2"></i> Frontend: HTML, CSS, JS, Tailwind</li>
+          <li><i class="fa-regular fa-circle-check mr-2"></i> Tools: Git, GitHub, Figma, Canva</li>
+          <li><i class="fa-regular fa-circle-check mr-2"></i> Based in Chattogram, Bangladesh</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills" class="bg-white dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800">
+    <div class="mx-auto container-pro px-4 py-16">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-10">Skills</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div data-aos="zoom-in" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-950">
+          <h3 class="font-semibold mb-2">Frontend</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">HTML5, CSS3, Tailwind, JS (ES6+)</p>
+        </div>
+        <div data-aos="zoom-in" data-aos-delay="50" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-950">
+          <h3 class="font-semibold mb-2">WordPress</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Elementor, WooCommerce, SEO, Speed</p>
+        </div>
+        <div data-aos="zoom-in" data-aos-delay="100" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-950">
+          <h3 class="font-semibold mb-2">Design</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Figma, UX, responsive layouts</p>
+        </div>
+        <div data-aos="zoom-in" data-aos-delay="150" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-950">
+          <h3 class="font-semibold mb-2">Tools</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Git, GitHub, GA4, PageSpeed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="mx-auto container-pro px-4 py-20">
+    <div class="flex items-end justify-between mb-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Featured Projects</h2>
+      <!-- Replace yourusername below -->
+      <a href="https://github.com/yourusername?tab=repositories" target="_blank" class="text-brand hover:underline">View all</a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- ===== DUPLICATE THIS CARD FOR MORE PROJECTS ===== -->
+      <article data-aos="fade-up" class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-soft group">
+        <div class="relative">
+          <!-- ===== Replace project image ===== -->
+          <img src="assets/project-1.jpg" alt="Project 1" class="h-44 w-full object-cover img-hover" />
+          <span class="absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">WooCommerce</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-lg">ShopEase — Online Store</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">High‑converting storefront with custom product cards & fast checkout.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-xs">
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">WordPress</span>
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">WooCommerce</span>
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Elementor</span>
+          </div>
+          <div class="mt-4 flex items-center gap-4">
+            <!-- Replace # with your links -->
+            <a href="#" target="_blank" class="text-brand hover:underline icon-btn"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>
+            <a href="#" target="_blank" class="text-slate-500 hover:text-brand icon-btn" aria-label="GitHub repo"><i class="fa-brands fa-github text-lg"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article data-aos="fade-up" data-aos-delay="50" class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-soft group">
+        <div class="relative">
+          <img src="assets/project-2.jpg" alt="Project 2" class="h-44 w-full object-cover img-hover" />
+          <span class="absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">Landing</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-lg">EduPro — Coaching Landing</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">SEO‑friendly, 90+ Lighthouse score, increased sign‑ups by 34%.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-xs">
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Tailwind</span>
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">HTML</span>
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">SEO</span>
+          </div>
+          <div class="mt-4 flex items-center gap-4">
+            <a href="#" target="_blank" class="text-brand hover:underline icon-btn"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>
+            <a href="#" target="_blank" class="text-slate-500 hover:text-brand icon-btn" aria-label="GitHub repo"><i class="fa-brands fa-github text-lg"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article data-aos="fade-up" data-aos-delay="100" class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-soft group">
+        <div class="relative">
+          <img src="assets/project-3.jpg" alt="Project 3" class="h-44 w-full object-cover img-hover" />
+          <span class="absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">YouTube</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-lg">Goal Glimpses — Highlights Hub</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Snappy video grid optimized for shorts and mobile viewers.</p>
+          <div class="flex flex-wrap gap-2 mt-4 text-xs">
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">HTML</span>
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">CSS</span>
+            <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">YouTube API</span>
+          </div>
+          <div class="mt-4 flex items-center gap-4">
+            <a href="#" target="_blank" class="text-brand hover:underline icon-btn"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live Demo</a>
+            <a href="#" target="_blank" class="text-slate-500 hover:text-brand icon-btn" aria-label="GitHub repo"><i class="fa-brands fa-github text-lg"></i></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section id="experience" class="bg-white dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800">
+    <div class="mx-auto container-pro px-4 py-16">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-10">Experience</h2>
+      <ol class="relative border-s border-slate-200 dark:border-slate-800">
+        <!-- ===== DUPLICATE li FOR MORE ROLES ===== -->
+        <li class="mb-10 ms-6" data-aos="fade-up">
+          <span class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white"><i class="fa-solid fa-briefcase text-xs"></i></span>
+          <h3 class="font-semibold">Freelance Web Designer <span class="text-slate-500">(2021 — Present)</span></h3>
+          <p class="text-slate-600 dark:text-slate-400">Delivered 30+ websites for SMEs: e‑commerce, portfolio, NGO.</p>
+        </li>
+        <li class="mb-10 ms-6" data-aos="fade-up" data-aos-delay="50">
+          <span class="absolute -start-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white"><i class="fa-solid fa-briefcase text-xs"></i></span>
+          <h3 class="font-semibold">Marketing Intern — ABC Agency <span class="text-slate-500">(2020 — 2021)</span></h3>
+          <p class="text-slate-600 dark:text-slate-400">Assisted with landing pages and analytics reporting.</p>
+        </li>
+      </ol>
+      <!-- ===== EXTRA RESUME LINK (optional) ===== -->
+      <a href="assets/cv.pdf" download class="inline-flex items-center gap-2 mt-2 text-brand hover:underline icon-btn"><i class="fa-regular fa-file-lines"></i> Download full resume</a>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="mx-auto container-pro px-4 py-20">
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-10">What Clients Say</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <blockquote data-aos="zoom-in" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-soft">
+        <p class="text-slate-700 dark:text-slate-300">“Professional and fast. Our conversion rate jumped within two weeks.”</p>
+        <footer class="mt-3 text-sm text-slate-500">— ShopEase Founder</footer>
+      </blockquote>
+      <blockquote data-aos="zoom-in" data-aos-delay="50" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-soft">
+        <p class="text-slate-700 dark:text-slate-300">“Clean design and smooth handover. Highly recommended.”</p>
+        <footer class="mt-3 text-sm text-slate-500">— EduPro Coach</footer>
+      </blockquote>
+      <blockquote data-aos="zoom-in" data-aos-delay="100" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-soft">
+        <p class="text-slate-700 dark:text-slate-300">“Great communication and pixel‑perfect execution.”</p>
+        <footer class="mt-3 text-sm text-slate-500">— Local NGO</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="bg-white dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800">
+    <div class="mx-auto container-pro px-4 py-16 grid md:grid-cols-2 gap-10 items-start">
+      <div data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Let’s work together</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-6">I usually reply within 24 hours. Send me a message or email me directly.</p>
+        <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+          <!-- ======== REPLACE CONTACT DETAILS ======== -->
+          <li><i class="fa-regular fa-envelope mr-2"></i>abdullahalmizan10@gmail.com</li>
+          <li><i class="fa-solid fa-phone mr-2"></i> +8801950644292</li>
+          <li><i class="fa-solid fa-location-dot mr-2"></i> Chattogram, Bangladesh</li>
+        </ul>
+        <!-- Quick CTAs -->
+        <div class="flex gap-3 mt-4">
+          <a class="icon-btn px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800" href="mailto:abdullahalmizan10@gmail.com"><i class="fa-regular fa-envelope mr-2"></i>Email</a>
+          <a class="icon-btn px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800" href="https://wa.me/+8801950644292" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- ======== Contact Form via Formspree (REPLACE yourformid) ======== -->
+     <form action="mailto:abdullahalmizan10@gmail.com" method="post" enctype="text/plain">
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="email" name="email" placeholder="Your Email" required>
+  <textarea name="message" placeholder="Your Message" required></textarea>
+  <button type="submit">Send</button>
+</form>
+
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="mx-auto container-pro px-4 py-10">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-500">© <span id="year"></span> Abdullah Al Mizan. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-lg">
+        <a href="#home" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 icon-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+        <!-- Socials (replace hrefs) -->
+      <a href="https://www.linkedin.com/in/abdullah-al-mizan-68534a2a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-linkedin"></i>
+</a>
+
+<a href="https://www.instagram.com/almizan10__?igsh=czNiamlmN3d6ZDFn" aria-label="Instagram" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="https://www.facebook.com/share/1CWjTh6FCv/" aria-label="Facebook" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-facebook"></i>
+</a>
+
+<a href="https://wa.me/8801950644292" aria-label="WhatsApp" class="hover:text-brand icon-btn" target="_blank">
+  <i class="fa-brands fa-whatsapp"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 700, offset: 60 });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Theme toggle
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    const setTheme = (mode) => {
+      if (mode === 'dark') html.classList.add('dark');
+      else html.classList.remove('dark');
+      localStorage.setItem('theme', mode);
+    };
+    const stored = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(stored || (prefersDark ? 'dark' : 'light'));
+    const toggle = () => setTheme(html.classList.contains('dark') ? 'light' : 'dark');
+    if (themeToggle) themeToggle.addEventListener('click', toggle);
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggle);
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
